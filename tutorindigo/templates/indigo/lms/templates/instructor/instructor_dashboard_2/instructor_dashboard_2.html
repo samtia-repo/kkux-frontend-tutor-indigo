@@ -95,13 +95,183 @@ from openedx.core.djangolib.js_utils import (
       padding: 0 !important;
       max-width: none !important;
       width: 100% !important;
+      min-height: 100vh !important;
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
     }
 
+    body.view-instructordash .window-wrap {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    body.view-instructordash .content-wrapper {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 auto !important;
+    }
+
     body.view-instructordash .kku-instructor-shell {
       direction: ${direction};
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 100vh;
+    }
+
+    body.view-instructordash .kku-instructor-shell > .container {
+      flex: 1 1 auto;
+    }
+
+    body.view-instructordash .navbar.course-tabs,
+    body.view-instructordash .wrapper-course-material,
+    body.view-instructordash .kku-instructor-shell > .container {
+      width: min(1400px, calc(100% - 96px)) !important;
+      max-width: none !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    body.view-instructordash .navbar.course-tabs,
+    body.view-instructordash .wrapper-course-material {
+      display: flex !important;
+      justify-content: flex-start !important;
+      border-bottom: 1px solid #a7f3d0;
+    }
+
+    body.view-instructordash.rtl .navbar.course-tabs,
+    body.view-instructordash.kku-is-rtl .navbar.course-tabs,
+    body.view-instructordash[dir="rtl"] .navbar.course-tabs,
+    body.view-instructordash.rtl .navbar.course-tabs .navbar-nav,
+    body.view-instructordash.kku-is-rtl .navbar.course-tabs .navbar-nav,
+    body.view-instructordash[dir="rtl"] .navbar.course-tabs .navbar-nav,
+    body.view-instructordash.rtl .wrapper-course-material,
+    body.view-instructordash.kku-is-rtl .wrapper-course-material,
+    body.view-instructordash[dir="rtl"] .wrapper-course-material,
+    body.view-instructordash.rtl .wrapper-course-material .tabs.course-tabs,
+    body.view-instructordash.kku-is-rtl .wrapper-course-material .tabs.course-tabs,
+    body.view-instructordash[dir="rtl"] .wrapper-course-material .tabs.course-tabs {
+      direction: rtl !important;
+    }
+
+    body.view-instructordash.ltr .navbar.course-tabs,
+    body.view-instructordash.kku-is-ltr .navbar.course-tabs,
+    body.view-instructordash[dir="ltr"] .navbar.course-tabs,
+    body.view-instructordash.ltr .navbar.course-tabs .navbar-nav,
+    body.view-instructordash.kku-is-ltr .navbar.course-tabs .navbar-nav,
+    body.view-instructordash[dir="ltr"] .navbar.course-tabs .navbar-nav,
+    body.view-instructordash.ltr .wrapper-course-material,
+    body.view-instructordash.kku-is-ltr .wrapper-course-material,
+    body.view-instructordash[dir="ltr"] .wrapper-course-material {
+      direction: ltr !important;
+    }
+
+    body.view-instructordash .navbar.course-tabs .navbar-nav,
+    body.view-instructordash .navbar.course-tabs .navbar-nav.mr-auto,
+    body.view-instructordash .navbar.course-tabs .navbar-nav.ml-auto,
+    body.view-instructordash .wrapper-course-material .course-material,
+    body.view-instructordash .wrapper-course-material .tabs.course-tabs {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
+      align-items: flex-end !important;
+      gap: 8px 28px !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      float: none !important;
+      list-style: none !important;
+    }
+
+    body.view-instructordash .navbar.course-tabs .nav-item,
+    body.view-instructordash .wrapper-course-material .tabs.course-tabs > li {
+      float: none !important;
+      margin: 0 !important;
+    }
+
+    body.view-instructordash .instructor-dashboard-content-2 {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 16px;
+    }
+
+    body.view-instructordash .instructor-dashboard-title {
+      grid-column: 1;
+      margin: 8px 0 16px !important;
+      float: none !important;
+    }
+
+    body.view-instructordash .wrap-instructor-info {
+      grid-column: 2;
+      float: none !important;
+      margin: 0 !important;
+      text-align: start !important;
+    }
+
+    body.view-instructordash .instructor-nav,
+    body.view-instructordash .idash-section {
+      grid-column: 1 / -1;
+    }
+
+    body.view-instructordash .instructor-nav {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
+      width: 100% !important;
+      margin: 0 0 20px !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+
+    body.view-instructordash .instructor-nav .nav-item {
+      float: none !important;
+      margin: 0 !important;
+    }
+
+    body.view-instructordash .enrollment-wrapper table {
+      width: max-content !important;
+      max-width: 100% !important;
+      margin-inline-start: 0 !important;
+      margin-inline-end: auto !important;
+    }
+
+    body.view-instructordash .enrollment-wrapper th,
+    body.view-instructordash .enrollment-wrapper td {
+      width: auto !important;
+      text-align: start !important;
+      padding: 6px 0 !important;
+    }
+
+    body.view-instructordash .enrollment-wrapper td {
+      padding-inline-start: 24px !important;
+    }
+
+    body.view-instructordash .basic-wrapper .list-input {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+    }
+
+    body.view-instructordash .basic-wrapper .list-input li {
+      display: flex !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      float: none !important;
+      width: auto !important;
+      margin: 0 !important;
+    }
+
+    body.view-instructordash .site-footer {
+      margin-top: auto;
     }
   </style>
   <script>
@@ -180,7 +350,7 @@ from openedx.core.djangolib.js_utils import (
             <% is_hidden = section_data.get('is_hidden', False) %>
             <section id="${ section_data['section_key'] }" class="idash-section${' hidden' if is_hidden else ''}" aria-labelledby="header-${section_data['section_key']}">
                 <h3 class="hd hd-3" id="header-${ section_data['section_key'] }">${ section_data['section_display_name'] }</h3>
-                <%include file="/instructor/instructor_dashboard_2/${ section_data['section_key'] }.html" args="section_data=section_data" />
+                <%include file="${ section_data.get('template_path_prefix', '/instructor/instructor_dashboard_2/') }${ section_data['section_key'] }.html" args="section_data=section_data" />
             </section>
             % endfor
           </section>
