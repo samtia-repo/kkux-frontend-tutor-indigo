@@ -1,0 +1,149 @@
+{% raw %}{% load i18n %}
+<!-- These tags come from the ace_common djangoapp in edx ace -->
+{% load ace %}
+<!-- These tags come from the edx_ace app within the edx_ace repository -->
+{% load acetags %}
+
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{# KKUx layout for every Open edX email. Some mail clients drop the outer dir attribute, so each block states #}
+{# its own direction and alignment. Latin text inside Arabic (KKUx, URLs, addresses) is isolated in a span.   #}
+{% with dir=LANGUAGE_BIDI|yesno:"rtl,ltr" start=LANGUAGE_BIDI|yesno:"right,left" end=LANGUAGE_BIDI|yesno:"left,right" %}
+
+<div lang="{{ LANGUAGE_CODE|default:"en" }}" style="
+  display:none;
+  font-size:1px;
+  line-height:1px;
+  max-height:0px;
+  max-width:0px;
+  opacity:0;
+  overflow:hidden;
+  visibility:hidden;
+  ">
+  {% block preview_text %}{% endblock %}
+</div>
+
+{% for image_src in channel.tracker_image_sources %}
+  <img src="{image_src}" alt="" role="presentation" aria-hidden="true" />
+{% endfor %}
+
+{% google_analytics_tracking_pixel %}
+
+<div bgcolor="#f4f6f5" lang="{{ LANGUAGE_CODE|default:"en" }}" dir="{{ dir }}" style="margin:0;padding:0;min-width:100%;background-color:#f4f6f5;direction:{{ dir }};">
+  <!--[if mso]>
+  <style type="text/css">
+  body, table, td {font-family: Arial, 'IBM Plex Sans Arabic', sans-serif !important;}
+  </style>
+  <![endif]-->
+
+  <!--[if (gte mso 9)|(IE)]>
+  <table role="presentation" width="640" align="center" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+  <td>
+  <![endif]-->
+
+  <!-- CONTENT -->
+  <table class="content" role="presentation" dir="{{ dir }}" align="center" cellpadding="0" cellspacing="0" border="0" width="100%"
+    {% block table_style %}
+      style="
+      font-family: Arial, 'IBM Plex Sans Arabic', 'Helvetica Neue', Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #101828;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      direction: {{ dir }};
+      "
+    {% endblock %}
+  >
+  <tr>
+    {% block header %}
+      <!-- HEADER -->
+      <td class="header" dir="{{ dir }}" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e4e7ec;border-bottom:4px solid #064e3b;border-radius:12px 12px 0 0;padding:18px 28px;">
+        <table role="presentation" dir="{{ dir }}" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td dir="{{ dir }}" align="{{ start }}" valign="middle" style="text-align:{{ start }};">
+              <a href="{% with_link_tracking homepage_url %}" style="text-decoration:none;">
+                {% if logo_url and '/theming/asset/images/logo.png' in logo_url %}
+                  {# The configured email logo is the Indigo default; use the KKUx logo from the same theme. #}
+                  <img src="{{ logo_url|cut:'logo.png' }}kku/kkux-logo.png" width="102" height="74" style="display:inline-block;width:102px;height:auto;border:0;" alt="KKUx"/>
+                {% elif logo_url %}
+                  <img src="{{ logo_url }}" style="display:inline-block;max-height:74px;height:auto;border:0;" alt="KKUx"/>
+                {% else %}
+                  <span dir="ltr" style="font-size:26px;font-weight:700;color:#064e3b;">KKUx</span>
+                {% endif %}
+              </a>
+            </td>
+            <td dir="{{ dir }}" align="{{ end }}" valign="middle" style="text-align:{{ end }};">
+              <a href="{% with_link_tracking dashboard_url %}" target="_blank" style="font-size:15px;line-height:20px;text-decoration:none;color:#064e3b;font-weight:700;">
+                {% if LANGUAGE_BIDI %}حسابي{% else %}My account{% endif %}
+              </a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    {% endblock %}
+  </tr>
+  <tr>
+    <!-- MAIN -->
+    <td class="main" dir="{{ dir }}" align="{{ start }}" bgcolor="#ffffff"
+      {% block main_style %}
+        style="
+        background-color: #ffffff;
+        border: 1px solid #e4e7ec;
+        border-top: 0;
+        border-radius: 0 0 12px 12px;
+        padding: 28px;
+        direction: {{ dir }};
+        text-align: {{ start }};
+        "
+      {% endblock %}
+    >
+      {% block content %}{% endblock %}
+    </td>
+  </tr>
+
+  <tr>
+    <!-- FOOTER -->
+    <td class="footer" dir="{{ dir }}" align="{{ start }}" style="padding:20px 28px;color:#667085;font-size:12px;line-height:1.8;direction:{{ dir }};text-align:{{ start }};">
+      {% get_action_links channel omit_unsubscribe_link=omit_unsubscribe_link as action_links %}
+      {% for action_link_url, action_link_text in action_links %}
+        <p dir="{{ dir }}" style="margin:0 0 8px;text-align:{{ start }};">
+          <a href="{{ action_link_url }}" style="color:#08783e;font-weight:700;">{{ action_link_text }}</a>
+        </p>
+      {% endfor %}
+      <p dir="{{ dir }}" style="margin:0;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}
+          هذه رسالة آلية، يرجى عدم الرد عليها.<br/>
+          <span dir="ltr" style="direction:ltr;unicode-bidi:isolate;">&copy; {% now "Y" %} KKUx</span>، جميع الحقوق محفوظة.
+        {% else %}
+          This is an automated message; please do not reply.<br/>
+          &copy; {% now "Y" %} KKUx. All rights reserved.
+        {% endif %}
+        {% if contact_mailing_address %}
+          <br/><span dir="auto" style="unicode-bidi:isolate;">{{ contact_mailing_address }}</span>
+        {% endif %}
+      </p>
+      {% if unsubscribe_url %}
+        <p dir="{{ dir }}" style="margin:8px 0 0;text-align:{{ start }};">
+          <a href="{% with_link_tracking unsubscribe_url %}" style="color:#667085;">{% trans "Unsubscribe from these emails." as tmsg %}{{ tmsg | force_escape }}</a>
+        </p>
+      {% endif %}
+    </td>
+  </tr>
+  </table>
+
+  <!--[if (gte mso 9)|(IE)]>
+  </td>
+  </tr>
+  </table>
+  <![endif]-->
+
+</div>
+{% endwith %}
+
+{# Debug info that is not user-visible #}
+<span id="ace-message-id" style="display:none;">{{ message.log_id }}</span>
+<span id="template-revision" style="display:none;">{{ template_revision }}</span>
+{% endraw %}

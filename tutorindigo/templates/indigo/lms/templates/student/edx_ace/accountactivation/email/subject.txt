@@ -1,0 +1,2 @@
+{% raw %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% autoescape off %}{% if LANGUAGE_BIDI %}فعّل حسابك في KKUx{% else %}Activate your KKUx account{% endif %}{% endautoescape %}
+{% endraw %}

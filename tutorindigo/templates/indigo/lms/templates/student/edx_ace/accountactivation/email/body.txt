@@ -1,0 +1,17 @@
+{% raw %}{% load i18n %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% autoescape off %}{% if LANGUAGE_BIDI %}أوشكت على الانتهاء! فعّل حسابك في KKUx لتبدأ التعلم في مقرراتنا. لن تتمكن من تسجيل الدخول إلى حسابك قبل تفعيله.
+
+افتح هذا الرابط لتفعيل حسابك:
+{{ confirm_activation_link }}
+
+تحتاج إلى مساعدة؟ {% if support_url %}صفحة الدعم: {{ support_url }}{% endif %}{% if support_email %} - البريد الإلكتروني: {{ support_email }}{% endif %}
+
+أُرسلت هذه الرسالة لأن حساباً أُنشئ في KKUx بعنوان البريد الإلكتروني هذا. إذا لم تنشئه أنت، فتجاهل هذه الرسالة.{% else %}You're almost there! Activate your KKUx account to start learning. You can't sign in until your account is activated.
+
+Open this link to activate your account:
+{{ confirm_activation_link }}
+
+Need help? {% if support_url %}Support page: {{ support_url }}{% endif %}{% if support_email %} - Email: {{ support_email }}{% endif %}
+
+You received this email because someone created a KKUx account with this email address. If it wasn't you, ignore this email.{% endif %}
+{% endautoescape %}
+{% endraw %}

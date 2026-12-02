@@ -1,71 +1,69 @@
 {% raw %}{% extends 'ace_common/edx_ace/common/base_body.html' %}
 
-{% load django_markup %}
 {% load i18n %}
-{% load static %}
+{% load ace %}
+{% block preview_text %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% if LANGUAGE_BIDI %}فعّل حسابك للبدء في التعلم.{% else %}Activate your account to start learning.{% endif %}{% endblock %}
 {% block content %}
-<table width="100%" align="left" border="0" cellpadding="0" cellspacing="0" role="presentation">
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+{% with dir=LANGUAGE_BIDI|yesno:"rtl,ltr" start=LANGUAGE_BIDI|yesno:"right,left" %}
+{# Arabic and English are written here directly: the Open edX translations do not match this wording. #}
+<table role="presentation" dir="{{ dir }}" width="100%" border="0" cellpadding="0" cellspacing="0">
 {% if route_enabled %}
-    <tr>
-        <td>
-            <p style="color: rgba(0,0,0,.75);">
-                {% filter force_escape %}
-                    {% blocktrans %}This is a routed Account Activation email for {{ routed_user }} ({{ routed_user_email }}): {{ routed_profile_name }}{% endblocktrans %}
-                {% endfilter %}
-                <br />
-            </p>
-        </td>
-    </tr>
+  <tr>
+    <td dir="{{ dir }}" align="{{ start }}" style="text-align:{{ start }};">
+      <p dir="ltr" style="color:#667085;font-size:13px;direction:ltr;text-align:{{ start }};">
+        Routed Account Activation email for {{ routed_user }} ({{ routed_user_email }}): {{ routed_profile_name }}
+      </p>
+    </td>
+  </tr>
 {% endif %}
-    <tr>
-        <td>
-            <h1 style="color: {% endraw %}{{ INDIGO_PRIMARY_COLOR }}{% raw %};">
-                {% trans "Account activation" as header_msg %}{{ header_msg | force_escape }}
-            </h1>
-            <p style="color: rgba(0,0,0,.75);">
-                {% filter force_escape %}
-                    {% blocktrans %}You're almost there! Use the link below to activate your account to access engaging, high-quality {{ platform_name }} courses. Note that you will not be able to log back into your account until you have activated it.{% endblocktrans %}
-                {% endfilter %}
-                <br />
-            </p>
-
-            {% filter force_escape %}
-                {% blocktrans asvar course_cta_text %}Activate your account{% endblocktrans %}
-            {% endfilter %}
-            {% include "ace_common/edx_ace/common/return_to_course_cta.html" with course_cta_text=course_cta_text course_cta_url=confirm_activation_link %}
-        </td>
-    </tr>
-    <tr>
-        <td>
-            <p style="color: rgba(0,0,0,.75);">
-                {% filter force_escape %}
-                    {% blocktrans %}Enjoy learning with {{ platform_name }}.{% endblocktrans %}
-                {% endfilter %}
-                <br />
-            </p>
-        </td>
-    </tr>
-        <td>
-            <p style="color: rgba(0,0,0,.75);">
-                {% blocktrans trimmed asvar assist_msg %}
-                If you need help, please use our web form at {start_anchor_web}{{ support_url }}{end_anchor} or email {start_anchor_email}{{ support_email }}{end_anchor}.
-                {% endblocktrans %}
-                {% interpolate_html assist_msg start_anchor_web='<a href="'|add:support_url|add:'">'|safe start_anchor_email='<a href="mailto:'|add:support_email|add:'">'|safe end_anchor='</a>'|safe %}
-                <br />
-            </p>
-        </td>
-    <tr>
-
-    </tr>
-    <tr>
-        <td>
-            <p style="color: rgba(0,0,0,.75);">
-                {% filter force_escape %}
-                    {% blocktrans %}This email message was automatically sent by {{ lms_url }} because someone attempted to create an account on {{ platform_name }} using this email address.{% endblocktrans %}
-                {% endfilter %}
-                <br />
-            </p>
-        </td>
-    </tr>
+  <tr>
+    <td dir="{{ dir }}" align="{{ start }}" style="text-align:{{ start }};">
+      <h1 dir="{{ dir }}" style="font-size:24px;line-height:1.4;margin:0 0 16px;color:#064e3b;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}تفعيل الحساب{% else %}Activate your account{% endif %}
+      </h1>
+      <p dir="{{ dir }}" style="margin:0 0 16px;color:#344054;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}
+          أوشكت على الانتهاء! فعّل حسابك في <span dir="ltr" style="unicode-bidi:isolate;">KKUx</span> لتبدأ التعلم في مقرراتنا. لن تتمكن من تسجيل الدخول إلى حسابك قبل تفعيله.
+        {% else %}
+          You're almost there! Activate your KKUx account to start learning. You can't sign in until your account is activated.
+        {% endif %}
+      </p>
+      <p dir="{{ dir }}" style="margin:24px 0;text-align:{{ start }};">
+        <a href="{% with_link_tracking confirm_activation_link %}" dir="{{ dir }}" style="background-color:#08783e;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:6px;display:inline-block;font-weight:700;border:1px solid #08783e;">
+          <font color="#ffffff">{% if LANGUAGE_BIDI %}تفعيل حسابي{% else %}Activate my account{% endif %}</font>
+        </a>
+      </p>
+      <p dir="{{ dir }}" style="margin:0 0 4px;color:#667085;font-size:13px;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}إذا لم يعمل الزر، انسخ هذا الرابط إلى المتصفح:{% else %}If the button doesn't work, copy this link into your browser:{% endif %}
+      </p>
+      <p dir="ltr" align="{{ start }}" style="margin:0 0 24px;font-size:12px;color:#667085;word-break:break-all;direction:ltr;text-align:{{ start }};">{{ confirm_activation_link }}</p>
+    </td>
+  </tr>
+  <tr>
+    <td dir="{{ dir }}" align="{{ start }}" style="border-top:1px solid #e4e7ec;padding-top:16px;color:#475467;font-size:14px;text-align:{{ start }};">
+      <p dir="{{ dir }}" style="margin:0 0 10px;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}
+          تحتاج إلى مساعدة؟ تواصل معنا عبر
+          {% if support_url %}<a href="{{ support_url }}" style="color:#08783e;">صفحة الدعم</a>{% endif %}
+          {% if support_url and support_email %} أو {% endif %}
+          {% if support_email %}<a href="mailto:{{ support_email }}" dir="ltr" style="color:#08783e;unicode-bidi:isolate;">{{ support_email }}</a>{% endif %}.
+        {% else %}
+          Need help? Contact us through
+          {% if support_url %}<a href="{{ support_url }}" style="color:#08783e;">the support page</a>{% endif %}
+          {% if support_url and support_email %} or {% endif %}
+          {% if support_email %}<a href="mailto:{{ support_email }}" style="color:#08783e;">{{ support_email }}</a>{% endif %}.
+        {% endif %}
+      </p>
+      <p dir="{{ dir }}" style="margin:0;color:#667085;font-size:12px;text-align:{{ start }};">
+        {% if LANGUAGE_BIDI %}
+          أُرسلت هذه الرسالة لأن حساباً أُنشئ في <span dir="ltr" style="unicode-bidi:isolate;">KKUx</span> بعنوان البريد الإلكتروني هذا. إذا لم تنشئه أنت، فتجاهل هذه الرسالة.
+        {% else %}
+          You received this email because someone created a KKUx account with this email address. If it wasn't you, ignore this email.
+        {% endif %}
+      </p>
+    </td>
+  </tr>
 </table>
+{% endwith %}
 {% endblock %}{% endraw %}
